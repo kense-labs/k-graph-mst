@@ -1,6 +1,6 @@
 # k-graph-mst
 
-K0768 · 最小生成树 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0768 · 最小生成树 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Prim 最小生成树求解器，在无向正权连通图上构造总权值最小的 n-1 条生成树边，非连通图返回明确诊断。
 
@@ -11,7 +11,7 @@ Prim 最小生成树求解器，在无向正权连通图上构造总权值最小
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import graph_mst;`：
 
 ```sh
-k add kense-labs/k-graph-mst --version "^0.1.0"
+k add kense-labs/k-graph-mst --version "^0.1.1"
 k lock
 k audit
 ```
