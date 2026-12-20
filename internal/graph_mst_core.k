@@ -1,4 +1,4 @@
-namespace core;
+namespace graph_mst_core;
 
 import std;
 

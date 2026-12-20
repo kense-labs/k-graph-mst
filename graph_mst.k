@@ -1,7 +1,7 @@
 namespace graph_mst;
 
 import std;
-import .internal.core;
+import .internal.graph_mst_core;
 
 struct MstResult {
     ok:           bool = false,
@@ -36,7 +36,7 @@ fn spanning_tree(w: const i64[:], n: i64) -> MstResult {
         total += key[u];
         picked += 1;
         for v in 0..n {
-            let wt = core::undirected_w(w, u, v);
+            let wt = graph_mst_core::undirected_w(w, u, v);
             if !in_mst[v] && wt > 0 && wt < key[v] { key[v] = wt; }
         }
     }
