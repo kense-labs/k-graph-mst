@@ -12,5 +12,8 @@ fn main() {
     let bad = graph_mst::spanning_tree(disc[..], 3);
     assert(!bad.ok && bad.rc == 2);
     assert(graph_mst::mst_diagnostic(bad.rc) == "graph is disconnected; no spanning tree exists");
+    // edge coverage
+    let inv = graph_mst::spanning_tree(w[..], 0);
+    assert(!inv.ok && inv.rc == 1 && graph_mst::mst_diagnostic(inv.rc) == "invalid graph vertex count");
     print("E2E OK");
 }
