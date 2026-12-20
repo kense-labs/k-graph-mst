@@ -1,0 +1,8 @@
+{
+  "scope": "Prim 最小生成树求解器，在无向正权连通图上构造总权值最小的 n-1 条生成树边，非连通图返回明确诊断。",
+  "domain": "3 节点无向图边权与连通/非连通组合共 24 组最小生成树计算。",
+  "mutant": [
+    "        if u == -1 { return MstResult { ok: false, rc: 2, total_weight: 0, edges: 0 }; }",
+    "        if u == -1 { break; }"
+  ]
+}
