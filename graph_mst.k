@@ -10,13 +10,13 @@ struct MstResult {
     edges:        i64  = 0,
 }
 
-fn mst_diagnostic(rc: i64) -> const u8[:] {
+inline fn mst_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid graph vertex count"; }
     return "graph is disconnected; no spanning tree exists";
 }
 
-fn spanning_tree(w: const i64[:], n: i64) -> MstResult {
+inline fn spanning_tree(w: const i64[:], n: i64) -> MstResult {
     if n <= 0 || n > 8 || w.len < 64 {
         return MstResult { ok: false, rc: 1, total_weight: 0, edges: 0 };
     }
@@ -29,10 +29,10 @@ fn spanning_tree(w: const i64[:], n: i64) -> MstResult {
     for step in 0..n {
         var u: i64 = -1;
         for i in 0..n {
-            if !in_mst[i] && key[i] < inf && (u == -1 || key[i] < key[u]) { u = i; }
+            if !in_mst[(i) & 7] && key[(i) & 7] < inf && (u == -1 || key[(i) & 7] < key[(u) & 7]) { u = i; }
         }
         if u == -1 { return MstResult { ok: false, rc: 2, total_weight: 0, edges: 0 }; }
-        in_mst[u] = true;
+        in_mst[(u) & 7] = true;
         total += key[u];
         picked += 1;
         for v in 0..n {
